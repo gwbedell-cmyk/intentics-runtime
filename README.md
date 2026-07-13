@@ -11,8 +11,6 @@
 > artifacts, proprietary Testimony Engineering methods, proprietary Constitutional
 > Discovery methods, and implementation-specific governance libraries are not included.
 
----
-
 ## What it is
 
 **Intentics Runtime** is the Constitutional Computation Runtime: a typed, deterministic
@@ -33,6 +31,10 @@ application owns the action.
 Every evaluation is deterministic and three-valued: a missing fact yields
 `indeterminate` (never a guess), and a malformed rule yields a structured error (never a
 verdict). Nothing is silently aggregated into a decision.
+
+## Invoice Authority Example
+
+See [`examples/verify_invoice_authority.py`](examples/verify_invoice_authority.py) for a runnable example showing how the Runtime evaluates an invoice-payment authority decision.
 
 ## Current capabilities
 
