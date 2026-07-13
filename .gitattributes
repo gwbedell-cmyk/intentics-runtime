@@ -1,0 +1,41 @@
+# Normalize line endings across platforms.
+#
+# `text=auto` lets Git decide which files are text and store them with LF in
+# the repository. The explicit `eol=lf` below pins the working-tree line ending
+# to LF for files that must not be CRLF regardless of a contributor's local
+# `core.autocrlf` setting.
+
+# Default: treat as text, normalize to LF in the repository.
+* text=auto eol=lf
+
+# Source and configuration — always LF.
+*.py      text eol=lf
+*.pyi     text eol=lf
+*.toml    text eol=lf
+*.cfg     text eol=lf
+*.ini     text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.json    text eol=lf
+*.md      text eol=lf
+*.txt     text eol=lf
+
+# Makefiles require LF (and literal tabs); CRLF can break `make`.
+Makefile  text eol=lf
+*.mk      text eol=lf
+
+# Shell scripts must be LF to be executable on POSIX systems.
+*.sh      text eol=lf
+
+# Files with no extension that are known text.
+LICENSE   text eol=lf
+
+# Binary files — never modify.
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.zip     binary
+*.whl     binary

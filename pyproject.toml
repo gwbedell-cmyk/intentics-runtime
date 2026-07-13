@@ -1,0 +1,144 @@
+#
+# Intentics Runtime — project metadata and tooling configuration.
+#
+# This file is the single source of truth for packaging, dependencies and the
+# configuration of every developer tool used in the repository (pytest, Ruff,
+# Black and mypy). Keeping all tool configuration here — rather than scattered
+# across setup.cfg, tox.ini, .flake8, etc. — is a deliberate choice to make the
+# project easy to reason about and to maintain over the long term.
+#
+
+[build-system]
+# Hatchling is a small, standards-compliant (PEP 517/PEP 660) build backend.
+# It requires no plugins for a pure-Python package and produces reproducible
+# wheels and sdists.
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "intentics-runtime"
+# The version is defined once, in the package itself (intentics/__init__.py),
+# and read from there by the build backend. See [tool.hatch.version] below.
+dynamic = ["version"]
+description = "Reference implementation of Constitutional Computation — the Intentics Runtime."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "The Intentics Runtime Authors" }]
+keywords = [
+    "constitutional-computation",
+    "intentics",
+    "runtime",
+]
+
+# Runtime dependencies. The foundation deliberately has none — the package is
+# an importable skeleton only. Dependencies will be introduced, with rationale,
+# as functionality is built in later sprints.
+dependencies = []
+
+# https://pypi.org/classifiers/
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+# Everything required to develop, lint, type-check and test the project.
+# Install with:  pip install -e ".[dev]"
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "black>=24.0",
+    "mypy>=1.11",
+    "pre-commit>=3.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/gwbedell-cmyk/intentics-runtime"
+Repository = "https://github.com/gwbedell-cmyk/intentics-runtime"
+Changelog = "https://github.com/gwbedell-cmyk/intentics-runtime/blob/main/CHANGELOG.md"
+Issues = "https://github.com/gwbedell-cmyk/intentics-runtime/issues"
+
+# ---------------------------------------------------------------------------
+# Build backend configuration
+# ---------------------------------------------------------------------------
+
+[tool.hatch.version]
+# Single-source the version from the package's __version__ attribute.
+path = "intentics/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+# Ship exactly the importable package. py.typed is picked up automatically
+# because it lives inside the package directory.
+packages = ["intentics"]
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# -ra   : show a short summary for all non-passing outcomes.
+# --strict-markers / --strict-config : fail loudly on typos and misconfiguration.
+addopts = "-ra --strict-markers --strict-config"
+xfail_strict = true
+
+# ---------------------------------------------------------------------------
+# Ruff — linter (and import sorter)
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["intentics", "tests", "examples"]
+
+[tool.ruff.lint]
+# A pragmatic, high-signal default rule set. Formatting is delegated to Black,
+# so Ruff is used purely as a linter here.
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort (import ordering)
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # Ruff-specific rules
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["intentics"]
+
+# ---------------------------------------------------------------------------
+# Black — formatter
+# ---------------------------------------------------------------------------
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312", "py313"]
+
+# ---------------------------------------------------------------------------
+# mypy — static type checking (strict)
+# ---------------------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+pretty = true
+files = ["intentics", "tests", "examples"]
