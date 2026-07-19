@@ -655,6 +655,59 @@ DELEGATED_AUTHORITY_SYMBOLS = frozenset(
     }
 )
 
+# RFC-0036 identity continuity, lifecycle, recovery, proof, and history.
+IDENTITY_RECOVERY_SYMBOLS = frozenset(
+    {
+        "IDENTITY_CANONICALIZATION_V1",
+        "RFC_0036_CONTRACT_VERSION",
+        "AuthenticationEventBinding",
+        "AuthenticationStatus",
+        "AuthenticatorBinding",
+        "AuthenticatorRecord",
+        "BindingLifecycleStatus",
+        "CompromiseReport",
+        "CompromiseEvaluationResult",
+        "ContinuityOutcome",
+        "ContinuityResolutionInput",
+        "ContinuityResolver",
+        "DeviceBinding",
+        "DeviceRecord",
+        "HistoricalArtifactReference",
+        "HistoricalIdentityArtifactStore",
+        "HistoricalIdentityOutcome",
+        "HistoricalIdentityVerificationResult",
+        "HistoricalIdentityVerifier",
+        "HistoricalVerificationRequest",
+        "IdentityArtifact",
+        "IdentityContinuityResult",
+        "IdentityReasonCode",
+        "IdentityRecord",
+        "IdentityRecoveryAssuranceEnvelope",
+        "IdentityRecoveryProofCore",
+        "IdentityLifecycleService",
+        "LifecycleVerificationResult",
+        "QuarantineRecord",
+        "QuarantineRequirement",
+        "ReconciliationEvaluator",
+        "ReconciliationOutcome",
+        "ReconciliationResult",
+        "RecoveryApprovalBinding",
+        "RecoveryApprovalDecision",
+        "RecoveryEvidenceBinding",
+        "RecoveryOutcome",
+        "RecoveryPolicyCore",
+        "RecoveryRequestCore",
+        "RecoveryResolutionInput",
+        "RecoveryResolutionResult",
+        "RecoveryResolver",
+        "ReplacementBinding",
+        "build_identity_recovery_proof",
+        "dominant_recovery_outcome",
+        "identity_reason_outcome",
+        "verify_identity_artifact",
+    }
+)
+
 # Every public (non-underscore) class the Runtime exposes.
 PUBLIC_CLASSES = (
     MODEL_SYMBOLS
@@ -727,6 +780,7 @@ PUBLIC_CLASSES = (
     | VERIFICATION_INPUT_SYMBOLS
     | VERIFICATION_RESULT_SYMBOLS
     | DELEGATED_AUTHORITY_SYMBOLS
+    | IDENTITY_RECOVERY_SYMBOLS
 )
 
 # The exact, intended public API of the Runtime as of Sprint 17. If this set
