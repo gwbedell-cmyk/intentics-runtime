@@ -583,6 +583,78 @@ AUTHORITY_COVERAGE_SYMBOLS = frozenset(
 # The coverage-aware authority resolver (Sprint 33).
 AUTHORITY_COVERAGE_RESOLVER_SYMBOLS = frozenset({"CoverageAwareAuthorityResolver"})
 
+# RFC-0035 delegated/representative authority services (public Runtime boundary).
+DELEGATED_AUTHORITY_SYMBOLS = frozenset(
+    {
+        "AncestorEdgeEvidence",
+        "AncestorStateEvaluator",
+        "AncestorStateResult",
+        "ArtifactState",
+        "AuthorityResolutionOutcome",
+        "AuthoritySourceRecord",
+        "AuthorityStateEvidence",
+        "Availability",
+        "ConfirmationEvidence",
+        "DELEGATED_ASSURANCE_SCHEMA",
+        "DELEGATED_AUTHORITY_CANONICALIZATION_V1",
+        "DELEGATED_PROOF_SCHEMA",
+        "DelegatedAuthorityAssuranceEnvelope",
+        "DelegatedAuthorityMaterial",
+        "DelegatedAuthorityProofCore",
+        "DelegatedAuthorityResolutionInput",
+        "DelegatedAuthorityResolutionResult",
+        "DelegatedAuthorityResolver",
+        "DirectDelegatedAuthorityResolver",
+        "HistoricalArtifact",
+        "HistoricalArtifactClass",
+        "HistoricalArtifactFailure",
+        "HistoricalArtifactLoadResult",
+        "HistoricalArtifactRequest",
+        "HistoricalArtifactStore",
+        "HistoricalDelegatedAuthorityLoader",
+        "HistoricalDelegatedAuthorityVerifier",
+        "HistoricalVerificationOutcome",
+        "HistoricalVerificationResult",
+        "JointApprovalRecord",
+        "JointAuthoritySetRecord",
+        "JointOutcome",
+        "MAX_REDELEGATION_DEPTH",
+        "MandateAcceptanceRecord",
+        "MandateActivationRecord",
+        "MandateEdge",
+        "PrincipalAuthorityRecord",
+        "REPRESENTATIVE_NACT_PROFILE_V1",
+        "REPRESENTATIVE_NACT_SCHEMA_VERSION",
+        "RFC_0035_CONTRACT_VERSION",
+        "ReasonCode",
+        "RedelegationVerificationResult",
+        "RedelegationVerifier",
+        "RepresentativeActBindingRecord",
+        "RepresentativeIssuanceGate",
+        "RepresentativeIssuanceOutcome",
+        "RepresentativeIssuanceResult",
+        "RepresentativeNActDraft",
+        "RepresentativeNActProfileV1",
+        "RepresentativeNActService",
+        "RepresentativeNActSignatureVerifier",
+        "RepresentativeNActSigner",
+        "RepresentativeNActVerificationResult",
+        "RepresentativeVerificationMaterial",
+        "RepresentativeVerificationOutcome",
+        "RuntimeDecision",
+        "RuntimeResultRecord",
+        "StatusFact",
+        "UsageEvidence",
+        "VerificationState",
+        "build_proof_core",
+        "canonical_digest",
+        "canonical_payload",
+        "dominant_outcome",
+        "parse_profile",
+        "reject_synthetic_authority_booleans",
+    }
+)
+
 # Every public (non-underscore) class the Runtime exposes.
 PUBLIC_CLASSES = (
     MODEL_SYMBOLS
@@ -654,6 +726,7 @@ PUBLIC_CLASSES = (
     | DIRECT_VERIFIER_SYMBOLS
     | VERIFICATION_INPUT_SYMBOLS
     | VERIFICATION_RESULT_SYMBOLS
+    | DELEGATED_AUTHORITY_SYMBOLS
 )
 
 # The exact, intended public API of the Runtime as of Sprint 17. If this set
